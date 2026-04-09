@@ -1,0 +1,25 @@
+provider: google
+model_id: "gemini-3.1-pro"
+temperature: 1.0                   # Midpoint of Google's [0.0, 2.0] range
+context_window: 1000000
+max_output: 65536
+
+pricing:                         # Per million tokens
+  input: 2.00
+  input_long: 4.00              # When prompt > 200K tokens
+  output: 12.00
+  output_long: 18.00
+  cache_read: 0.20
+  cache_read_long: 0.40
+  cache_storage_per_hour: 4.50
+  long_context_threshold: 200000
+
+caching:
+  enabled: true
+  strategy: explicit             # Google: create/use/delete CachedContent lifecycle
+  ttl_minutes: 60               # How long to keep explicit cache alive
+
+rate_limits:
+  requests_per_minute: 60
+  tokens_per_minute: 4000000
+  concurrent_requests: 10

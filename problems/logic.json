@@ -1,0 +1,182 @@
+[
+  {
+    "id": "L1",
+    "category": "logic",
+    "problem": "Five friends (Anna, Ben, Clara, Dan, Elena) each live on a different floor of a 5-story building (floors 1-5, where 1 is ground), and each has a different pet (cat, dog, fish, parrot, hamster). Determine who lives on which floor and owns which pet.\n\nConstraints:\n1. Dan lives on floor 1.\n2. Dan owns the parrot.\n3. The person on floor 5 owns the hamster.\n4. The person on floor 4 owns the fish.\n5. Anna lives on a higher floor than Ben.\n6. Clara does not live on floor 1 or floor 5.\n7. Elena lives on a higher floor than Clara.\n8. Ben does not own the hamster.\n9. Anna does not own the fish.\n10. The cat owner lives directly below the dog owner (consecutive floors).\n11. Elena lives on an even-numbered floor.\n12. Clara lives on a lower floor than Ben.\n\nProvide the answer as: Floor 1=Name(pet),Floor 2=Name(pet),Floor 3=Name(pet),Floor 4=Name(pet),Floor 5=Name(pet)",
+    "answer": "Floor 1=Dan(parrot),Floor 2=Clara(cat),Floor 3=Ben(dog),Floor 4=Elena(fish),Floor 5=Anna(hamster)",
+    "answer_variants": [
+      "Floor 1=Dan(parrot), Floor 2=Clara(cat), Floor 3=Ben(dog), Floor 4=Elena(fish), Floor 5=Anna(hamster)",
+      "Floor1=Dan(parrot),Floor2=Clara(cat),Floor3=Ben(dog),Floor4=Elena(fish),Floor5=Anna(hamster)",
+      "1=Dan(parrot),2=Clara(cat),3=Ben(dog),4=Elena(fish),5=Anna(hamster)",
+      "1=Dan(parrot), 2=Clara(cat), 3=Ben(dog), 4=Elena(fish), 5=Anna(hamster)"
+    ],
+    "scoring": "structured",
+    "difficulty": "hard",
+    "verification": {
+      "derivation": "Dan=floor 1 with parrot (constraints 1,2). Floor 5=hamster, floor 4=fish. Clara not 1 or 5 (constraint 6), so Clara in {2,3,4}. Elena on even floor (constraint 11), so Elena in {2,4}. Clara < Ben (constraint 12) and Elena > Clara (constraint 7), and Anna > Ben (constraint 5). If Elena=2: Clara must be below Elena, so Clara=1, but Dan=1, contradiction. So Elena=4 with fish. Clara in {2,3}. Cat directly below dog (constraint 10). Remaining pets for floors 2,3: cat and dog. Cat below dog means cat=2, dog=3. Clara < Ben, Anna > Ben. If Clara=3, Ben must be above 3, but floor 4=Elena and floor 5 is left for Anna or Ben. Anna > Ben means Anna=5, Ben=... but Clara=3 and Ben>3 means Ben=5, but then Anna>5 impossible. So Clara=2 with cat, Ben=3 with dog. Anna=5 with hamster. Check: Anna(5)>Ben(3) yes. Ben not hamster yes. Anna not fish yes.",
+      "computation": "Exhaustive constraint check: all 12 constraints satisfied with Floor 1=Dan(parrot), Floor 2=Clara(cat), Floor 3=Ben(dog), Floor 4=Elena(fish), Floor 5=Anna(hamster).",
+      "cross_check": "Constraint 10 (cat directly below dog): cat on floor 2, dog on floor 3 = consecutive floors. Constraint 8 (Ben not hamster): Ben has dog. Constraint 9 (Anna not fish): Anna has hamster. All constraints verified."
+    }
+  },
+  {
+    "id": "L2",
+    "category": "logic",
+    "problem": "Four people (A, B, C, D) are each either a knight (always tells the truth) or a knave (always lies). They make the following statements:\n\nA says: \"B is a knave.\"\nB says: \"C is a knight.\"\nC says: \"D is a knave.\"\nD says: \"A and B are the same type (both knights or both knaves).\"\n\nDetermine the type of each person. Provide the answer as: A=Type,B=Type,C=Type,D=Type where Type is either Truth-teller or Liar.",
+    "answer": "A=Liar,B=Truth-teller,C=Truth-teller,D=Liar",
+    "answer_variants": [
+      "A=Liar, B=Truth-teller, C=Truth-teller, D=Liar",
+      "A=liar,B=truth-teller,C=truth-teller,D=liar",
+      "A=Knave,B=Knight,C=Knight,D=Knave",
+      "A=knave,B=knight,C=knight,D=knave",
+      "A=Knave, B=Knight, C=Knight, D=Knave"
+    ],
+    "scoring": "structured",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "Case 1: A=knight. A tells truth so B=knave. B lies so C=knave. C lies so D=knight. D tells truth so 'A and B are same type' must be true. A=knight, B=knave, different types. Contradiction. Case 2: A=knave. A lies so B=knight. B tells truth so C=knight. C tells truth so D=knave. D lies so 'A and B are same type' must be false. A=knave, B=knight, different types. Statement is false, D lies. Consistent.",
+      "computation": "Verified all four statements: A(knave) lies 'B is knave' -> B is actually knight. B(knight) truthfully says 'C is knight' -> C is knight. C(knight) truthfully says 'D is knave' -> D is knave. D(knave) lies 'A and B same type' -> they are different types (knave,knight). All consistent.",
+      "cross_check": "Only two cases possible (A=knight or A=knave). Case 1 produces contradiction. Case 2 is fully consistent. Unique solution."
+    }
+  },
+  {
+    "id": "L3",
+    "category": "logic",
+    "problem": "Five tasks (P, Q, R, S, T) must be scheduled into five consecutive time slots (1 through 5), one task per slot. Determine the schedule given these constraints:\n\n1. P must be scheduled before Q.\n2. R must be in slot 3.\n3. S cannot be in slot 1 or slot 5.\n4. T must be scheduled immediately after P (in the next slot).\n5. Q cannot be in slot 2.\n\nProvide the answer as: 1=Task,2=Task,3=Task,4=Task,5=Task",
+    "answer": "1=P,2=T,3=R,4=S,5=Q",
+    "answer_variants": [
+      "1=P, 2=T, 3=R, 4=S, 5=Q",
+      "Slot 1=P,Slot 2=T,Slot 3=R,Slot 4=S,Slot 5=Q",
+      "Slot1=P,Slot2=T,Slot3=R,Slot4=S,Slot5=Q"
+    ],
+    "scoring": "structured",
+    "difficulty": "easy",
+    "verification": {
+      "derivation": "R=slot 3 (constraint 2). T immediately after P (constraint 4), so P,T are consecutive. Possible pairs: P=1,T=2 or P=2,T=3 or P=4,T=5. P=2,T=3 impossible (R=3). P=4,T=5: remaining slots 1,2 for Q,S. S not in 1 (constraint 3), so S=2, Q=1. But P before Q (constraint 1) requires P<Q, and P=4,Q=1 violates this. So P=1,T=2. Remaining slots 4,5 for Q,S. S not in 5 (constraint 3), so S=4, Q=5. Q=5 is not slot 2 (constraint 5 satisfied). P=1 before Q=5 (constraint 1 satisfied).",
+      "computation": "Verification: 1=P,2=T,3=R,4=S,5=Q. P(1) before Q(5): yes. R in slot 3: yes. S in slot 4, not 1 or 5: yes. T(2) immediately after P(1): yes. Q in slot 5, not slot 2: yes.",
+      "cross_check": "All three candidate positions for the P-T pair were tested. Only P=1,T=2 satisfies all constraints. Unique solution."
+    }
+  },
+  {
+    "id": "L4",
+    "category": "logic",
+    "problem": "Three people (A, B, C) are each either a truth-teller (always tells the truth) or a liar (always lies). They make the following statements:\n\nA says: \"Exactly one of us is a liar.\"\nB says: \"Exactly two of us are liars.\"\nC says: \"All three of us are liars.\"\n\nDetermine the type of each person. Provide the answer as: A=Type,B=Type,C=Type where Type is either Truth-teller or Liar.",
+    "answer": "A=Liar,B=Truth-teller,C=Liar",
+    "answer_variants": [
+      "A=Liar, B=Truth-teller, C=Liar",
+      "A=liar,B=truth-teller,C=liar",
+      "A=liar, B=truth-teller, C=liar"
+    ],
+    "scoring": "structured",
+    "difficulty": "easy",
+    "verification": {
+      "derivation": "C cannot be a truth-teller: if C tells truth, all three are liars, but then C is a liar, contradiction. So C=liar. Test B=truth-teller: exactly 2 liars. Since C=liar, we need one more liar among A,B. B is truth-teller, so A=liar. Check: 2 liars (A,C) matches B's claim. A says 'exactly one liar' but there are 2, so A lies (consistent). C says 'all three liars' but B isn't, so C lies (consistent). All consistent.",
+      "computation": "Check all 8 combinations of truth-teller/liar for A,B,C. Only A=liar,B=truth-teller,C=liar is consistent. With 2 liars: A's claim of 1 liar is false (A lies, correct). B's claim of 2 liars is true (B truth-teller, correct). C's claim of 3 liars is false (C lies, correct).",
+      "cross_check": "Alternative: if B=liar, then 'exactly 2 liars' is false. With C=liar, if A=truth-teller: 1 liar (just B? No, C too = 2 liars, but A says 1, contradiction). If A=liar: 3 liars, but C says 'all 3 liars' which would be true, making C a truth-teller, contradiction. So B must be truth-teller."
+    }
+  },
+  {
+    "id": "L5",
+    "category": "logic",
+    "problem": "Four students (Maya, Noah, Olivia, Peter) finish a race in four distinct positions (1st through 4th). Determine their finishing order given these constraints:\n\n1. Maya did not finish 1st or 4th.\n2. Noah finished before Olivia.\n3. Peter finished immediately after Maya.\n4. Olivia did not finish last (4th).\n\nProvide the answer as: 1=Name,2=Name,3=Name,4=Name",
+    "answer": "1=Noah,2=Olivia,3=Maya,4=Peter",
+    "answer_variants": [
+      "1=Noah, 2=Olivia, 3=Maya, 4=Peter",
+      "1st=Noah,2nd=Olivia,3rd=Maya,4th=Peter"
+    ],
+    "scoring": "structured",
+    "difficulty": "easy",
+    "verification": {
+      "derivation": "Maya not 1st or 4th (constraint 1), so Maya in {2,3}. Peter immediately after Maya (constraint 3): if Maya=2, Peter=3; if Maya=3, Peter=4. Case Maya=2, Peter=3: Noah and Olivia fill {1,4}. Noah before Olivia (constraint 2) means Noah=1, Olivia=4. But Olivia not 4th (constraint 4). Contradiction. Case Maya=3, Peter=4: Noah and Olivia fill {1,2}. Noah before Olivia means Noah=1, Olivia=2. Olivia=2 is not 4th (constraint 4 satisfied).",
+      "computation": "Verification: 1=Noah,2=Olivia,3=Maya,4=Peter. Maya not 1st/4th: 3rd, yes. Noah(1) before Olivia(2): yes. Peter(4) immediately after Maya(3): yes. Olivia not 4th: 2nd, yes.",
+      "cross_check": "Only two candidate placements for Maya (2nd or 3rd). Maya=2nd leads to contradiction. Maya=3rd yields unique solution."
+    }
+  },
+  {
+    "id": "L6",
+    "category": "logic",
+    "problem": "Four students (Alice, Bob, Carol, Dave) each take exactly one subject from {Art, Biology, Chemistry, Drama}, with no two students taking the same subject. Determine the assignment given these constraints:\n\n1. Alice does not take Art or Drama.\n2. Bob takes the subject that comes immediately after Alice's subject in alphabetical order (Art < Biology < Chemistry < Drama).\n3. Carol takes Drama.\n4. Dave does not take Chemistry.\n\nProvide the answer as: Alice=Subject,Bob=Subject,Carol=Subject,Dave=Subject",
+    "answer": "Alice=Biology,Bob=Chemistry,Carol=Drama,Dave=Art",
+    "answer_variants": [
+      "Alice=Biology, Bob=Chemistry, Carol=Drama, Dave=Art",
+      "Alice=biology,Bob=chemistry,Carol=drama,Dave=art"
+    ],
+    "scoring": "structured",
+    "difficulty": "easy",
+    "verification": {
+      "derivation": "Alice not Art or Drama (constraint 1), so Alice in {Biology, Chemistry}. Carol=Drama (constraint 3). Bob takes the subject alphabetically just after Alice's (constraint 2). If Alice=Biology, Bob=Chemistry. Remaining: Art for Dave. Dave not Chemistry (constraint 4): Dave=Art, satisfied. If Alice=Chemistry, Bob=Drama. But Carol=Drama, conflict. So Alice=Biology is the only option.",
+      "computation": "Verification: Alice=Biology, Bob=Chemistry, Carol=Drama, Dave=Art. Alice not Art/Drama: Biology, yes. Bob's subject (Chemistry) immediately follows Alice's (Biology) alphabetically: yes. Carol=Drama: yes. Dave not Chemistry: Art, yes.",
+      "cross_check": "All four subjects assigned uniquely. Only one valid assignment exists."
+    }
+  },
+  {
+    "id": "L7",
+    "category": "logic",
+    "problem": "Three boxes are labeled \"Apples\", \"Oranges\", and \"Mixed\". Each box contains either only apples, only oranges, or a mix of both. However, ALL labels are wrong (no box has the correct label). You are told that the box labeled \"Apples\" actually contains only oranges.\n\nDetermine the actual contents of each box. Provide the answer as: Apples=Contents,Oranges=Contents,Mixed=Contents (where the key is the label on the box and the value is what it actually contains).",
+    "answer": "Apples=Oranges,Oranges=Mixed,Mixed=Apples",
+    "answer_variants": [
+      "Apples=Oranges, Oranges=Mixed, Mixed=Apples",
+      "Apples=oranges,Oranges=mixed,Mixed=apples",
+      "Apples=oranges, Oranges=mixed, Mixed=apples"
+    ],
+    "scoring": "structured",
+    "difficulty": "easy",
+    "verification": {
+      "derivation": "All labels are wrong. Box labeled 'Apples' contains oranges (given). Box labeled 'Mixed' cannot contain mixed (wrong label), and cannot contain oranges (already in 'Apples' box), so it must contain apples. Box labeled 'Oranges' cannot contain oranges (wrong label), and cannot contain apples (in 'Mixed' box), so it must contain mixed.",
+      "computation": "Verification: 'Apples' label -> oranges (not apples, label wrong). 'Oranges' label -> mixed (not oranges, label wrong). 'Mixed' label -> apples (not mixed, label wrong). All labels wrong, all contents assigned uniquely.",
+      "cross_check": "Three contents (apples, oranges, mixed) assigned to three boxes with no repeats, and no box has its labeled contents. Unique solution given the additional constraint."
+    }
+  },
+  {
+    "id": "L8",
+    "category": "logic",
+    "problem": "Three houses stand in a row, numbered 1 (leftmost) to 3 (rightmost). Each house is a different color: Red, Blue, or Green. Determine the color of each house given these constraints:\n\n1. The Red house is not next to the Blue house.\n2. The Green house is somewhere to the left of the Red house.\n3. The Blue house is not on the far right (position 3).\n\nProvide the answer as: 1=Color,2=Color,3=Color",
+    "answer": "1=Blue,2=Green,3=Red",
+    "answer_variants": [
+      "1=Blue, 2=Green, 3=Red",
+      "House 1=Blue,House 2=Green,House 3=Red",
+      "1=blue,2=green,3=red"
+    ],
+    "scoring": "structured",
+    "difficulty": "easy",
+    "verification": {
+      "derivation": "Green left of Red (constraint 2). Possible arrangements for Green and Red: G=1,R=2 or G=1,R=3 or G=2,R=3. Case G=1,R=2: Blue=3. But constraint 3 says Blue not position 3. Contradiction. Case G=1,R=3: Blue=2. Red(3) next to Blue(2), violates constraint 1. Contradiction. Case G=2,R=3: Blue=1. Red(3) not next to Blue(1) (positions 3 and 1 are not adjacent). Blue(1) not position 3. All constraints satisfied.",
+      "computation": "Verification: 1=Blue,2=Green,3=Red. Red(3) not next to Blue(1): positions differ by 2, not adjacent. Green(2) left of Red(3): yes. Blue(1) not position 3: yes.",
+      "cross_check": "All three possible placements of Green-Red tested. Only G=2,R=3 with B=1 satisfies all constraints. Unique solution."
+    }
+  },
+  {
+    "id": "L9",
+    "category": "logic",
+    "problem": "Three people (Alex, Blake, Casey) consist of exactly one Knight (always tells the truth), one Knave (always lies), and one Spy (can either lie or tell the truth). They make the following statements:\n\nAlex says: \"I am a Knight.\"\nBlake says: \"Casey is a Knave.\"\nCasey says: \"I am not a Knight.\"\n\nDetermine each person's role. Provide the answer as: Alex=Role,Blake=Role,Casey=Role where Role is Knight, Knave, or Spy.",
+    "answer": "Alex=Knight,Blake=Knave,Casey=Spy",
+    "answer_variants": [
+      "Alex=Knight, Blake=Knave, Casey=Spy",
+      "Alex=knight,Blake=knave,Casey=spy",
+      "Alex=knight, Blake=knave, Casey=spy"
+    ],
+    "scoring": "structured",
+    "difficulty": "hard",
+    "verification": {
+      "derivation": "Step 1: Determine Casey. If Casey=Knight, Casey says 'I am not a Knight' which is false, but Knights tell truth. Contradiction. If Casey=Knave, Casey says 'I am not a Knight' which is true (Casey is Knave, not Knight), but Knaves always lie. Contradiction. So Casey=Spy. Casey's statement can be true or false (spy). Step 2: Alex and Blake are Knight and Knave in some order. If Blake=Knight, Blake says 'Casey is a Knave' truthfully, but Casey=Spy. Contradiction. So Blake=Knave and Alex=Knight. Verify: Alex(Knight) says 'I am a Knight' - true. Blake(Knave) says 'Casey is a Knave' - false (Casey is Spy), and Knaves lie. Casey(Spy) says 'I am not a Knight' - true (Spy, not Knight), spy can tell truth.",
+      "computation": "Verification: Alex=Knight says 'I am a Knight': true statement, Knight tells truth. Blake=Knave says 'Casey is a Knave': false (Casey=Spy), Knave lies. Casey=Spy says 'I am not a Knight': true (is Spy), Spy can say either. All consistent.",
+      "cross_check": "Casey cannot be Knight or Knave (both lead to contradictions). Casey must be Spy. Blake cannot be Knight (would make his statement true but Casey is Spy not Knave). Blake=Knave, Alex=Knight. Unique solution."
+    }
+  },
+  {
+    "id": "L10",
+    "category": "logic",
+    "problem": "Four friends (Amy, Ben, Chris, Dan) sit in a row of seats numbered 1-4 (left to right). Each chooses a different drink from {Coffee, Tea, Juice, Water}. Determine the seating and drink assignment given these constraints:\n\n1. Ben drinks Tea.\n2. Amy does not drink Coffee or Water.\n3. Dan does not drink Juice.\n4. The person who drinks Coffee sits next to the person who drinks Tea.\n5. Chris sits between Amy and Dan (Amy and Dan are on either side of Chris).\n\nProvide the answer as: Amy=Juice,Ben=Tea,Chris=Water,Dan=Coffee",
+    "answer": "Amy=Juice,Ben=Tea,Chris=Water,Dan=Coffee",
+    "answer_variants": [
+      "Amy=Juice, Ben=Tea, Chris=Water, Dan=Coffee",
+      "Amy=juice,Ben=tea,Chris=water,Dan=coffee"
+    ],
+    "scoring": "structured",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "Ben=Tea (constraint 1). Amy not Coffee or Water (constraint 2), and Tea is taken by Ben, so Amy=Juice. Dan not Juice (constraint 3), and Tea/Juice taken, so Dan in {Coffee, Water}. Chris gets the remaining drink. Constraint 5: Chris between Amy and Dan, so Amy-Chris-Dan or Dan-Chris-Amy are consecutive. Constraint 4: Coffee person next to Tea person (Ben). If Dan=Coffee, Dan must sit next to Ben. Amy-Chris-Dan must be consecutive, with Dan adjacent to Ben. Arrangement: Amy(1)-Chris(2)-Dan(3)-Ben(4). Dan(3) next to Ben(4): satisfies constraint 4. Chris=Water (remaining drink). If Dan=Water, Chris=Coffee. Chris must be next to Ben (Coffee next to Tea). Amy-Chris-Dan consecutive with Chris adjacent to Ben: Amy(1)-Chris(2)-Dan(3)-Ben(4) or Ben(1)-Amy(2)-Chris(3)-Dan(4) or Ben(1)-Dan(2)-Chris(3)-Amy(4). In first: Chris(2) not next to Ben(4). In second: Chris(3) not next to Ben(1). In third: Chris(3) not next to Ben(1). No valid arrangement. So Dan=Coffee.",
+      "computation": "Verification with seating 1=Amy(Juice), 2=Chris(Water), 3=Dan(Coffee), 4=Ben(Tea). Ben=Tea: yes. Amy not Coffee/Water: Juice, yes. Dan not Juice: Coffee, yes. Coffee(Dan,3) next to Tea(Ben,4): adjacent, yes. Chris(2) between Amy(1) and Dan(3): yes.",
+      "cross_check": "Dan=Water case leads to no valid seating (Coffee=Chris can never be adjacent to Tea=Ben while Chris remains between Amy and Dan). Dan=Coffee is the only possibility, yielding a unique solution."
+    }
+  }
+]

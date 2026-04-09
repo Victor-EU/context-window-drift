@@ -1,0 +1,74 @@
+{
+  "run_id": "f33d8bdb",
+  "timestamp": "2026-04-09T20:17:06.003854+00:00",
+  "seed": 42,
+  "levels": [
+    0,
+    50000,
+    100000,
+    250000,
+    500000,
+    750000,
+    950000
+  ],
+  "level_permutations": {
+    "Gemini 3.1 Pro": [
+      500000,
+      750000,
+      100000,
+      0,
+      50000,
+      950000,
+      250000
+    ]
+  },
+  "models": [
+    {
+      "name": "Gemini 3.1 Pro",
+      "temperature": 1.0
+    }
+  ],
+  "problem_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10"
+  ],
+  "repetitions": 1,
+  "filler_conditions": [
+    {
+      "strategy": "wikipedia",
+      "source_dir": "filler/wikipedia/"
+    },
+    {
+      "strategy": "stem_wikipedia",
+      "source_dir": "filler/stem_wikipedia/"
+    }
+  ]
+}

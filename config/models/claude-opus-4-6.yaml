@@ -1,0 +1,21 @@
+provider: anthropic
+model_id: "claude-opus-4-6"
+temperature: 0.5                   # Midpoint of Anthropic's [0.0, 1.0] range
+context_window: 1000000
+max_output: 8192
+
+pricing:                         # Per million tokens
+  input: 15.00
+  output: 75.00
+  cache_read: 1.875
+  cache_write: 18.75
+
+caching:
+  enabled: true
+  strategy: ephemeral            # Anthropic: automatic on send with cache_control
+  ttl_minutes: 5                 # Ephemeral cache TTL (resets on each hit)
+
+rate_limits:
+  requests_per_minute: 50
+  tokens_per_minute: 2000000
+  concurrent_requests: 5

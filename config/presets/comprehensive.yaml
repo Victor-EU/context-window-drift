@@ -1,0 +1,11 @@
+# Extended experiment: 10 levels, both models, both filler conditions.
+# Use: python3 -m src.cli run --preset comprehensive
+levels: [0, 25000, 50000, 100000, 200000, 350000, 500000, 700000, 850000, 950000]
+filler:
+  conditions:
+    - strategy: wikipedia
+      source_dir: filler/wikipedia/
+      cache_dir: filler/.cache/
+    - strategy: stem_wikipedia
+      source_dir: filler/stem_wikipedia/
+      cache_dir: filler/.cache/

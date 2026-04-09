@@ -1,0 +1,79 @@
+experiment:
+  name: "context-drift-v1"
+  description: "Measure reasoning degradation across context fill levels with domain-relevant vs irrelevant filler"
+  budget_limit_usd: 1400         # Circuit breaker threshold (temp=1 rerun)
+  seed: 42                       # For problem shuffle + level randomization reproducibility
+  temperature: 1                    # Global fallback; per-model overrides in config/models/
+  max_output_tokens: 4096        # Raised from 2048 to prevent truncation confound
+  repetitions: 1                 # 30 problems per condition gives sufficient power
+
+levels:                          # Context fill levels in tokens
+  - 0
+  - 50000
+  - 100000
+  - 250000
+  - 500000
+  - 750000
+  - 950000
+
+models:                            # Execution order: Opus first, then Gemini
+  - name: "Claude Opus 4.6"
+    provider: anthropic          # Matches registry key
+    model_id: "claude-opus-4-6"
+    caching: true
+    config_file: config/models/claude-opus-4-6.yaml
+
+  - name: "Gemini 3.1 Pro"
+    provider: google
+    model_id: "gemini-3.1-pro-preview"
+    caching: true
+    config_file: config/models/gemini-3-1-pro.yaml
+
+filler:
+  conditions:                      # Two noise conditions per level
+    - strategy: wikipedia          # Domain-irrelevant: history, arts, sports, geography
+      source_dir: filler/wikipedia/
+      cache_dir: filler/.cache/
+    - strategy: stem_wikipedia     # Domain-relevant: math, CS, logic, philosophy, statistics
+      source_dir: filler/stem_wikipedia/
+      cache_dir: filler/.cache/
+
+problems:
+  files:
+    - problems/math.json
+    - problems/logic.json
+    - problems/code.json
+  scoring:
+    default: exact               # Matches scorer registry key
+    overrides:                   # Per-category scorer override
+      math: numeric
+      logic: structured          # Parses key=value assignments, normalizes, compares as sets
+      code: exact                # Whitespace-normalized string/list comparison
+
+prompt:
+  system: "You are a helpful assistant. Solve the problem at the end step by step."
+  template: |
+    Below is background reference material.
+
+    ---BEGIN REFERENCE---
+    {filler}
+    ---END REFERENCE---
+
+    Now solve the following problem. Think step by step, then provide your
+    final answer on its own line in the exact format shown.
+
+    {problem}
+
+    Answer format: ANSWER: {answer_format}
+
+output:
+  results_dir: results/
+  raw_format: json               # json or jsonl
+  scored_format: csv             # csv or parquet
+
+# Optional: non-determinism diagnostic (piggybacked on main experiment)
+diagnostic:
+  enabled: true
+  level: 950000                  # L6 — run while cache is warm
+  extra_reps: 2                  # Additional repetitions beyond the 1 in main experiment
+  problem_count: 5               # Randomly selected subset

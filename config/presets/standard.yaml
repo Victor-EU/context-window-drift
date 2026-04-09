@@ -1,0 +1,12 @@
+# Primary experiment: 7 levels, 30 problems, both models, both filler conditions.
+# This is the default — same as experiment.yaml.
+# Use: python3 -m src.cli run --preset standard
+levels: [0, 50000, 100000, 250000, 500000, 750000, 950000]
+filler:
+  conditions:
+    - strategy: wikipedia
+      source_dir: filler/wikipedia/
+      cache_dir: filler/.cache/
+    - strategy: stem_wikipedia
+      source_dir: filler/stem_wikipedia/
+      cache_dir: filler/.cache/

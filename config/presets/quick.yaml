@@ -1,0 +1,22 @@
+# Fast pipeline validation: 2 levels, math only, cheapest model, single filler.
+# Use: python3 -m src.cli run --preset quick
+levels: [0, 500000]
+filler:
+  strategy: wikipedia              # Single condition for speed
+  source_dir: filler/wikipedia/
+  cache_dir: filler/.cache/
+problems:
+  files:
+    - problems/math.json         # Only math (10 problems × 2 levels = 20 calls)
+  scoring:
+    default: exact
+    overrides:
+      math: numeric
+models:
+  - name: "Gemini 3.1 Pro"      # Cheapest model only
+    provider: google
+    model_id: "gemini-3.1-pro-preview"
+    caching: true
+    config_file: config/models/gemini-3-1-pro.yaml
+diagnostic:
+  enabled: false

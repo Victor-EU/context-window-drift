@@ -1,0 +1,29 @@
+# Copy this file to add a new model provider.
+# File name should match the model_id with dots replaced by dashes.
+# Example: gpt-5.yaml for model_id "gpt-5"
+
+provider: openai                 # Must match a registered provider key
+model_id: "gpt-5"
+context_window: 1000000
+max_output: 16384
+
+pricing:                         # Per million tokens — check provider docs
+  input: 0.0
+  output: 0.0
+  cache_read: 0.0
+  cache_write: 0.0              # Anthropic-style cache write cost
+  input_long: 0.0               # Google-style tiered pricing (>threshold)
+  output_long: 0.0
+  cache_read_long: 0.0
+  cache_storage_per_hour: 0.0   # Google-style cache storage cost
+  long_context_threshold: 0     # Token count where "long" pricing kicks in
+
+caching:
+  enabled: false
+  strategy: none                 # 'ephemeral' (Anthropic), 'explicit' (Google), 'none'
+  ttl_minutes: 5
+
+rate_limits:
+  requests_per_minute: 60
+  tokens_per_minute: 4000000
+  concurrent_requests: 10

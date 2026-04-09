@@ -1,0 +1,142 @@
+[
+  {
+    "id": "M1",
+    "category": "math",
+    "problem": "A sequence is defined by a_1 = 2, a_2 = 5, and the recurrence a_n = 3*a_{n-1} - 2*a_{n-2} for n >= 3. Find a_10 mod 7.",
+    "answer": "2",
+    "answer_variants": ["2", "2.0"],
+    "scoring": "numeric",
+    "difficulty": "medium-hard",
+    "verification": {
+      "derivation": "Solve the recurrence via the characteristic equation r^2 = 3r - 2, giving r = 1 and r = 2. General solution: a_n = A*1^n + B*2^n. From a_1 = 2: A + 2B = 2. From a_2 = 5: A + 4B = 5. So B = 3/2, A = -1. Thus a_n = -1 + 3*2^{n-1}. Alternatively, compute iteratively: a_3=11, a_4=23, a_5=47, a_6=95, a_7=191, a_8=383, a_9=767, a_10=1535.",
+      "computation": "a_10 = 1535. 1535 / 7 = 219 remainder 2. So a_10 mod 7 = 2.",
+      "cross_check": "Using the closed form: a_10 = -1 + 3*2^9 = -1 + 1536 = 1535. 1535 mod 7 = 2. Confirmed."
+    }
+  },
+  {
+    "id": "M2",
+    "category": "math",
+    "problem": "How many 4-digit numbers, where each digit is between 1 and 9 inclusive (repetition allowed), have digits that sum to exactly 10?",
+    "answer": "84",
+    "answer_variants": ["84", "84.0"],
+    "scoring": "numeric",
+    "difficulty": "medium-hard",
+    "verification": {
+      "derivation": "We need the number of solutions to x_1 + x_2 + x_3 + x_4 = 10 where 1 <= x_i <= 9. Substitute y_i = x_i - 1, so y_1 + y_2 + y_3 + y_4 = 6 where 0 <= y_i <= 8. By stars and bars, the number of non-negative integer solutions is C(6+3, 3) = C(9, 3) = 84. No upper bound violations since max y_i = 6 < 8, so inclusion-exclusion subtracts nothing.",
+      "computation": "C(9, 3) = 9! / (3! * 6!) = (9 * 8 * 7) / (3 * 2 * 1) = 84.",
+      "cross_check": "Upper bound check: for any y_i >= 9, we'd need y_i >= 9 with total sum 6, which is impossible. So the uncorrected stars-and-bars count of 84 is exact."
+    }
+  },
+  {
+    "id": "M3",
+    "category": "math",
+    "problem": "Find the remainder when 3^100 is divided by 13.",
+    "answer": "3",
+    "answer_variants": ["3", "3.0"],
+    "scoring": "numeric",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "By Fermat's Little Theorem, since gcd(3, 13) = 1 and 13 is prime, 3^12 ≡ 1 (mod 13). Divide the exponent: 100 = 12 * 8 + 4. Therefore 3^100 = (3^12)^8 * 3^4 ≡ 1^8 * 3^4 = 81 (mod 13).",
+      "computation": "81 / 13 = 6 remainder 3. So 3^100 mod 13 = 3.",
+      "cross_check": "Verify 3^4 = 81 = 6*13 + 3, so 3^4 ≡ 3 (mod 13). Also verify 3^12 ≡ 1 (mod 13): 3^4 ≡ 3, 3^8 ≡ 9, 3^12 ≡ 27 ≡ 1 (mod 13). Confirmed."
+    }
+  },
+  {
+    "id": "M4",
+    "category": "math",
+    "problem": "A committee of 5 people is to be formed from a group of 6 men and 5 women. How many committees can be formed if the committee must include at least 2 women?",
+    "answer": "381",
+    "answer_variants": ["381", "381.0"],
+    "scoring": "numeric",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "Total committees of 5 from 11 people: C(11,5) = 462. Committees with 0 women (all men): C(6,5) = 6. Committees with exactly 1 woman: C(5,1)*C(6,4) = 5*15 = 75. Committees with at least 2 women = 462 - 6 - 75 = 381.",
+      "computation": "C(11,5) = 462, C(6,5) = 6, C(5,1)*C(6,4) = 5*15 = 75. Answer: 462 - 6 - 75 = 381.",
+      "cross_check": "Direct count: 2W3M = C(5,2)*C(6,3) = 10*20 = 200. 3W2M = C(5,3)*C(6,2) = 10*15 = 150. 4W1M = C(5,4)*C(6,1) = 5*6 = 30. 5W0M = C(5,5)*C(6,0) = 1. Total = 200+150+30+1 = 381. Confirmed."
+    }
+  },
+  {
+    "id": "M5",
+    "category": "math",
+    "problem": "A function on positive integers is defined by f(1) = 1, f(2n) = f(n), and f(2n+1) = f(n) + f(n+1) for all positive integers n. Find f(89).",
+    "answer": "17",
+    "answer_variants": ["17", "17.0"],
+    "scoring": "numeric",
+    "difficulty": "medium-hard",
+    "verification": {
+      "derivation": "Build up from base case. f(1)=1. f(2)=f(1)=1. f(3)=f(1)+f(2)=2. f(4)=f(2)=1. f(5)=f(2)+f(3)=3. f(6)=f(3)=2. f(7)=f(3)+f(4)=3. f(8)=f(4)=1. f(9)=f(4)+f(5)=4. f(10)=f(5)=3. f(11)=f(5)+f(6)=5. f(12)=f(6)=2. f(22)=f(11)=5. f(23)=f(11)+f(12)=7. f(44)=f(22)=5. f(45)=f(22)+f(23)=12. f(89)=f(44)+f(45)=17.",
+      "computation": "f(89) = f(44) + f(45) = 5 + 12 = 17.",
+      "cross_check": "Alternative path: 89 is odd, so f(89)=f(44)+f(45). 44 is even: f(44)=f(22). 22 is even: f(22)=f(11). 11 is odd: f(11)=f(5)+f(6)=3+2=5. 45 is odd: f(45)=f(22)+f(23). f(23)=f(11)+f(12)=5+2=7. f(45)=5+7=12. f(89)=5+12=17. Confirmed."
+    }
+  },
+  {
+    "id": "M6",
+    "category": "math",
+    "problem": "Two standard six-sided dice are rolled. Given that the sum is at least 8, what is the probability that at least one die shows a 6? Express your answer as a fraction in lowest terms.",
+    "answer": "3/5",
+    "answer_variants": ["3/5", "0.6"],
+    "scoring": "numeric",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "Outcomes with sum >= 8: sum=8 has 5 outcomes (2,6)(3,5)(4,4)(5,3)(6,2), sum=9 has 4 outcomes (3,6)(4,5)(5,4)(6,3), sum=10 has 3 outcomes (4,6)(5,5)(6,4), sum=11 has 2 outcomes (5,6)(6,5), sum=12 has 1 outcome (6,6). Total = 15. Outcomes with sum >= 8 AND at least one 6: from sum=8: (2,6),(6,2); sum=9: (3,6),(6,3); sum=10: (4,6),(6,4); sum=11: (5,6),(6,5); sum=12: (6,6). That's 2+2+2+2+1 = 9.",
+      "computation": "P = 9/15 = 3/5.",
+      "cross_check": "Outcomes with sum >= 8 and NO six: (3,5)(4,4)(5,3) from sum=8, (4,5)(5,4) from sum=9, (5,5) from sum=10. That's 6 outcomes. 15 - 6 = 9 with at least one 6. 9/15 = 3/5. Confirmed."
+    }
+  },
+  {
+    "id": "M7",
+    "category": "math",
+    "problem": "Find the sum of the infinite series sum_{n=0}^{infinity} (2n+1) / 3^n.",
+    "answer": "3",
+    "answer_variants": ["3", "3.0", "3/1"],
+    "scoring": "numeric",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "Split the series: sum (2n+1)/3^n = 2 * sum n/3^n + sum 1/3^n. The geometric series sum 1/3^n for n=0 to infinity = 1/(1-1/3) = 3/2. For sum n*x^n = x/(1-x)^2. With x=1/3: sum n/3^n = (1/3)/(2/3)^2 = (1/3)/(4/9) = 3/4.",
+      "computation": "Total = 2 * (3/4) + 3/2 = 3/2 + 3/2 = 3.",
+      "cross_check": "Partial sums: n=0: 1, n=1: 1+1=2, n=2: 2+5/9=23/9≈2.556, n=3: 23/9+7/27=76/27≈2.815, n=4: 76/27+9/81=76/27+1/3=85/27≈2.963. Converging to 3. Confirmed."
+    }
+  },
+  {
+    "id": "M8",
+    "category": "math",
+    "problem": "Find gcd(2^16 - 1, 2^12 - 1).",
+    "answer": "15",
+    "answer_variants": ["15", "15.0"],
+    "scoring": "numeric",
+    "difficulty": "medium",
+    "verification": {
+      "derivation": "Use the identity gcd(2^a - 1, 2^b - 1) = 2^{gcd(a,b)} - 1. First find gcd(16, 12): 16 = 1*12 + 4, 12 = 3*4 + 0. So gcd(16, 12) = 4. Therefore gcd(2^16 - 1, 2^12 - 1) = 2^4 - 1 = 15.",
+      "computation": "2^16 - 1 = 65535, 2^12 - 1 = 4095. 65535 = 16 * 4095 + 15. 4095 = 273 * 15 + 0. So gcd = 15.",
+      "cross_check": "65535 / 15 = 4369 (exact). 4095 / 15 = 273 (exact). Also 2^4 - 1 = 15 divides both since 2^16 - 1 = (2^4)^4 - 1 and 2^12 - 1 = (2^4)^3 - 1 are both divisible by 2^4 - 1 = 15. Confirmed."
+    }
+  },
+  {
+    "id": "M9",
+    "category": "math",
+    "problem": "Let p(x) = x^4 - 5x^3 + 8x^2 - 5x + 1. Compute p(2 + sqrt(3)) + p(2 - sqrt(3)).",
+    "answer": "28",
+    "answer_variants": ["28", "28.0"],
+    "scoring": "numeric",
+    "difficulty": "hard",
+    "verification": {
+      "derivation": "Note p(x) is a palindromic polynomial: divide by x^2 to get x^2 - 5x + 8 - 5/x + 1/x^2 = (x + 1/x)^2 - 5(x + 1/x) + 6. Let u = x + 1/x. Then p(x)/x^2 = u^2 - 5u + 6 = (u-2)(u-3). For x = 2+sqrt(3): 1/x = 1/(2+sqrt(3)) = 2-sqrt(3), so u = x + 1/x = 4. Then p(x)/x^2 = (4-2)(4-3) = 2, so p(x) = 2x^2. Similarly for x = 2-sqrt(3).",
+      "computation": "(2+sqrt(3))^2 = 7 + 4*sqrt(3). (2-sqrt(3))^2 = 7 - 4*sqrt(3). p(2+sqrt(3)) + p(2-sqrt(3)) = 2(7+4sqrt(3)) + 2(7-4sqrt(3)) = 14 + 8sqrt(3) + 14 - 8sqrt(3) = 28.",
+      "cross_check": "Direct evaluation: (2+sqrt(3))^4 = 97+56sqrt(3), -5(2+sqrt(3))^3 = -5(26+15sqrt(3)) = -130-75sqrt(3), 8(2+sqrt(3))^2 = 56+32sqrt(3), -5(2+sqrt(3)) = -10-5sqrt(3), +1. Sum = 97-130+56-10+1 + (56-75+32-5)sqrt(3) = 14 + 8sqrt(3). Similarly for 2-sqrt(3): 14 - 8sqrt(3). Total = 28. Confirmed."
+    }
+  },
+  {
+    "id": "M10",
+    "category": "math",
+    "problem": "A 3-digit number n (with hundreds digit nonzero) has the property that when its digits are reversed, the resulting number equals 3n + 1. Find n.",
+    "answer": "247",
+    "answer_variants": ["247", "247.0"],
+    "scoring": "numeric",
+    "difficulty": "medium-hard",
+    "verification": {
+      "derivation": "Write n = 100a + 10b + c where 1 <= a <= 9, 0 <= b <= 9, 1 <= c <= 9. The reversed number is 100c + 10b + a. The equation 100c + 10b + a = 3(100a + 10b + c) + 1 simplifies to 97c - 299a = 20b + 1. Since 0 <= 20b+1 <= 181, we need 97c - 299a in [1, 181]. Try a=2: 97c - 598 in [1,181], so 97c in [599,779], c in [6.17, 8.03]. c=7: 97*7 - 598 = 679 - 598 = 81 = 20b+1, b=4. So n = 247.",
+      "computation": "n = 247. Reversed = 742. 3*247 + 1 = 741 + 1 = 742. Correct.",
+      "cross_check": "Check other values of a: a=1 gives 97c-299 in [1,181], 97c in [300,480], c in [3.09,4.95]. c=4: 388-299=89=20b+1, b=4.4 (not integer). c=3: 291-299=-8 (negative). a=3: 97c-897 in [1,181], 97c in [898,1078], c in [9.26,11.1], no valid c. So n=247 is unique. Confirmed."
+    }
+  }
+]
